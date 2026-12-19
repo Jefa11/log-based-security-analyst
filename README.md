@@ -45,18 +45,27 @@ The project keeps responsibilities separate:
 From the project directory:
 
 ```powershell
-cd "E:\school\4.1\Knowledge Based Systems\2"
+cd "log-based-security-analyst"
 py -3.11 -m venv .venv
-.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-pytest -v
+.venv\Scripts\python.exe -m pip install --upgrade pip
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe -m pytest -v
 ```
 
 If PowerShell script execution is disabled, activate with:
 
 ```powershell
 .venv\Scripts\activate
+```
+
+## Push to GitHub
+
+Create an empty repository on GitHub, then run:
+
+```powershell
+git remote add origin https://github.com/<username>/<repository>.git
+git branch -M main
+git push -u origin main
 ```
 
 ## Synthetic-data use
