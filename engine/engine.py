@@ -1,3 +1,4 @@
+from pathlib import Path
 from typing import Iterable, List, Sequence
 
 from models import Event, Finding, Rule
@@ -32,7 +33,25 @@ def deduplicate_findings(findings: Iterable[Finding]) -> List[Finding]:
     return sorted(unique.values(), key=lambda item: (item.timestamp, item.rule_id))
 
 
-def run_engine(rules: Sequence[Rule], events: Sequence[Event]) -> List[Finding]:
+def run_engine(
+    rules: Sequence[Rule],
+    events: Sequence[Event],
+    tuning=None,
+) -> List[Finding]:
+    from engine.tuning import (
+        apply_rule_tuning,
+        filter_allowlisted_events,
+        filter_allowlisted_findings,
+        load_tuning,
+    )
+    if tuning is None:
+        config = {"allowlist": {"ips": [], "users": [], "paths": []}, "rules": {}}
+    elif isinstance(tuning, (str, Path)):
+        config = load_tuning(Path(tuning))
+    else:
+        config = tuning
+    rules = apply_rule_tuning(rules, config)
+    events = filter_allowlisted_events(events, config)
     findings: List[Finding] = []
     for rule in rules:
         if rule.type == "chain":
@@ -55,4 +74,5 @@ def run_engine(rules: Sequence[Rule], events: Sequence[Event]) -> List[Finding]:
         findings = deduplicate_findings(findings)
     from engine.explanation import escalate_severity
     findings = [escalate_severity(finding) for finding in findings]
+    findings = filter_allowlisted_findings(findings, config)
     return findings

@@ -1,0 +1,13 @@
+allowlist:
+  ips: []
+  users: []
+  paths: []
+
+rules:
+  SSH_BRUTE_FORCE:
+    enabled: true
+    parameters:
+      count: 10
+      window_minutes: 5
+  WEB_404_BURST:
+    enabled: true
