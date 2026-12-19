@@ -1,0 +1,36 @@
+May 18 02:15:00 server sshd[8851]: Accepted password for admin from 203.0.113.120 port 46808 ssh2
+May 18 07:15:00 server sshd[2951]: Accepted password for alice from 192.0.2.18 port 40468 ssh2
+May 18 07:25:00 server sshd[9233]: Failed password for bob from 198.51.100.7 port 46771 ssh2
+May 18 07:27:00 server sshd[2681]: Accepted password for carol from 192.0.2.18 port 58970 ssh2
+May 18 07:35:00 server sshd[4658]: Failed password for carol from 192.0.2.24 port 59321 ssh2
+May 18 07:39:00 server sshd[7891]: Accepted password for alice from 192.0.2.18 port 55669 ssh2
+May 18 07:45:00 server sshd[9975]: Failed password for davis from 192.0.2.18 port 57603 ssh2
+May 18 08:10:00 server sshd[9042]: Failed password for invalid user root from 203.0.113.41 port 54609 ssh2
+May 18 08:10:18 server sshd[8226]: Failed password for invalid user root from 203.0.113.41 port 37862 ssh2
+May 18 08:10:36 server sshd[1041]: Failed password for invalid user root from 203.0.113.41 port 50126 ssh2
+May 18 08:10:54 server sshd[2322]: Failed password for invalid user root from 203.0.113.41 port 33628 ssh2
+May 18 08:11:12 server sshd[5706]: Failed password for invalid user root from 203.0.113.41 port 56763 ssh2
+May 18 08:11:30 server sshd[2606]: Failed password for invalid user root from 203.0.113.41 port 44734 ssh2
+May 18 08:11:48 server sshd[1188]: Failed password for invalid user root from 203.0.113.41 port 56698 ssh2
+May 18 08:12:06 server sshd[9032]: Failed password for invalid user root from 203.0.113.41 port 52262 ssh2
+May 18 08:12:24 server sshd[6148]: Failed password for invalid user root from 203.0.113.41 port 36888 ssh2
+May 18 08:12:42 server sshd[7508]: Failed password for invalid user root from 203.0.113.41 port 38241 ssh2
+May 18 08:13:00 server sshd[6696]: Failed password for invalid user root from 203.0.113.41 port 60451 ssh2
+May 18 08:13:18 server sshd[6843]: Failed password for invalid user root from 203.0.113.41 port 56382 ssh2
+May 18 08:25:00 server sshd[7166]: Failed password for invalid user helpdesk from 203.0.113.77 port 54443 ssh2
+May 18 08:25:12 server sshd[9414]: Failed password for invalid user finance from 203.0.113.77 port 50896 ssh2
+May 18 08:25:24 server sshd[2250]: Failed password for invalid user contractor from 203.0.113.77 port 53694 ssh2
+May 18 08:25:36 server sshd[6577]: Failed password for invalid user admin from 203.0.113.77 port 32938 ssh2
+May 18 08:25:48 server sshd[9815]: Failed password for invalid user backup from 203.0.113.77 port 39572 ssh2
+May 18 08:26:00 server sshd[5712]: Failed password for invalid user ops from 203.0.113.77 port 44989 ssh2
+May 18 08:40:00 server sshd[3308]: Failed password for invalid user deploy from 198.51.100.66 port 58720 ssh2
+May 18 08:40:18 server sshd[6062]: Failed password for invalid user deploy from 198.51.100.66 port 30810 ssh2
+May 18 08:40:36 server sshd[7043]: Failed password for invalid user deploy from 198.51.100.66 port 41912 ssh2
+May 18 08:40:54 server sshd[8554]: Failed password for invalid user deploy from 198.51.100.66 port 43835 ssh2
+May 18 08:41:12 server sshd[2485]: Failed password for invalid user deploy from 198.51.100.66 port 43067 ssh2
+May 18 08:41:30 server sshd[9166]: Failed password for invalid user deploy from 198.51.100.66 port 58417 ssh2
+May 18 08:41:48 server sshd[2907]: Failed password for invalid user deploy from 198.51.100.66 port 43940 ssh2
+May 18 08:42:06 server sshd[9296]: Failed password for invalid user deploy from 198.51.100.66 port 56297 ssh2
+May 18 08:42:24 server sshd[9045]: Failed password for invalid user deploy from 198.51.100.66 port 43046 ssh2
+May 18 08:42:42 server sshd[9595]: Failed password for invalid user deploy from 198.51.100.66 port 38475 ssh2
+May 18 08:43:15 server sshd[7880]: Accepted password for deploy from 198.51.100.66 port 48481 ssh2

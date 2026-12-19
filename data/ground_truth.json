@@ -1,0 +1,131 @@
+{
+  "seed": 2026,
+  "attacks": [
+    {
+      "type": "ssh_brute_force",
+      "src_ip": "203.0.113.41",
+      "time_range": [
+        "2026-05-18T08:10:00+00:00",
+        "2026-05-18T08:13:18+00:00"
+      ],
+      "expected_rule_id": "SSH_BRUTE_FORCE"
+    },
+    {
+      "type": "ssh_password_spray",
+      "src_ip": "203.0.113.77",
+      "time_range": [
+        "2026-05-18T08:25:00+00:00",
+        "2026-05-18T08:26:00+00:00"
+      ],
+      "expected_rule_id": "SSH_PASSWORD_SPRAY"
+    },
+    {
+      "type": "brute_force_then_success",
+      "src_ip": "198.51.100.66",
+      "time_range": [
+        "2026-05-18T08:40:00+00:00",
+        "2026-05-18T08:43:15+00:00"
+      ],
+      "expected_rule_id": "SSH_SUCCESS_AFTER_FAILURES"
+    },
+    {
+      "type": "off_hours_admin_login",
+      "src_ip": "203.0.113.120",
+      "time_range": [
+        "2026-05-18T02:15:00+00:00",
+        "2026-05-18T02:15:00+00:00"
+      ],
+      "expected_rule_id": "OFF_HOURS_ADMIN_LOGIN"
+    },
+    {
+      "type": "web_admin_path_probe",
+      "src_ip": "203.0.113.91",
+      "time_range": [
+        "2026-05-18T08:50:00+00:00",
+        "2026-05-18T08:50:00+00:00"
+      ],
+      "expected_rule_id": "WEB_ADMIN_PATH_PROBE"
+    },
+    {
+      "type": "web_admin_path_probe",
+      "src_ip": "203.0.113.91",
+      "time_range": [
+        "2026-05-18T08:51:00+00:00",
+        "2026-05-18T08:51:00+00:00"
+      ],
+      "expected_rule_id": "WEB_ADMIN_PATH_PROBE"
+    },
+    {
+      "type": "web_sql_injection",
+      "src_ip": "203.0.113.92",
+      "time_range": [
+        "2026-05-18T08:52:00+00:00",
+        "2026-05-18T08:52:00+00:00"
+      ],
+      "expected_rule_id": "WEB_SQL_INJECTION"
+    },
+    {
+      "type": "web_path_traversal",
+      "src_ip": "203.0.113.93",
+      "time_range": [
+        "2026-05-18T08:53:00+00:00",
+        "2026-05-18T08:53:00+00:00"
+      ],
+      "expected_rule_id": "WEB_PATH_TRAVERSAL"
+    },
+    {
+      "type": "web_scanner_user_agent",
+      "src_ip": "203.0.113.94",
+      "time_range": [
+        "2026-05-18T08:54:00+00:00",
+        "2026-05-18T08:54:00+00:00"
+      ],
+      "expected_rule_id": "WEB_SCANNER_USER_AGENT"
+    },
+    {
+      "type": "web_scanner_user_agent",
+      "src_ip": "203.0.113.95",
+      "time_range": [
+        "2026-05-18T08:55:00+00:00",
+        "2026-05-18T08:55:00+00:00"
+      ],
+      "expected_rule_id": "WEB_SCANNER_USER_AGENT"
+    },
+    {
+      "type": "web_404_burst",
+      "src_ip": "203.0.113.96",
+      "time_range": [
+        "2026-05-18T09:05:00+00:00",
+        "2026-05-18T09:07:20+00:00"
+      ],
+      "expected_rule_id": "WEB_404_BURST"
+    },
+    {
+      "type": "windows_4625_burst",
+      "src_ip": "198.51.100.88",
+      "time_range": [
+        "2026-05-18T09:15:00+00:00",
+        "2026-05-18T09:17:15+00:00"
+      ],
+      "expected_rule_id": "WINDOWS_4625_BURST"
+    },
+    {
+      "type": "windows_success_after_failures",
+      "src_ip": "198.51.100.88",
+      "time_range": [
+        "2026-05-18T09:15:00+00:00",
+        "2026-05-18T09:18:00+00:00"
+      ],
+      "expected_rule_id": "WINDOWS_SUCCESS_AFTER_FAILURES"
+    },
+    {
+      "type": "windows_account_created",
+      "src_ip": "198.51.100.88",
+      "time_range": [
+        "2026-05-18T09:20:00+00:00",
+        "2026-05-18T09:20:00+00:00"
+      ],
+      "expected_rule_id": "WINDOWS_ACCOUNT_CREATED"
+    }
+  ]
+}
