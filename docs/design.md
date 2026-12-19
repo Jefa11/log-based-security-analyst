@@ -146,8 +146,12 @@ parent_finding_ids: []
 
 ## Severity escalation
 
-The final explanation phase will document escalation rules. Initial severity is
-the rule severity; finding context may increase it but does not lower the rule
-severity. In particular, a successful login following brute force is a candidate
-for critical escalation.
+Initial severity comes from the rule YAML. Context may increase but never lowers
+the configured severity. The engine escalates findings to `critical` when:
+
+- the finding belongs to a chained rule (`CHAIN_*`);
+- a successful SSH or Windows login follows repeated failures.
+
+Risk summaries combine finding counts and severity scores per source IP and
+per user. They are analyst indicators, not proof of compromise.
 

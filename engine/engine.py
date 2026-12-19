@@ -53,4 +53,6 @@ def run_engine(rules: Sequence[Rule], events: Sequence[Event]) -> List[Finding]:
                 if finding.id not in {existing.id for existing in findings}:
                     findings.append(finding)
         findings = deduplicate_findings(findings)
+    from engine.explanation import escalate_severity
+    findings = [escalate_severity(finding) for finding in findings]
     return findings
