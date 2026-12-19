@@ -1,0 +1,86 @@
+rules:
+  - id: WEB_ADMIN_PATH_PROBE
+    name: Administrative path probing
+    description: Requests target likely administrative application paths.
+    type: pattern-match
+    parameters:
+      source_type: web
+      field: path
+      regex: '(?i)/(admin|administrator)(?:/|$|\?)'
+    severity: medium
+    mitre:
+      tactic: Reconnaissance
+      technique_id: T1595.001
+      technique_name: Scanning IP Blocks
+    recommendation: Review the source, authentication controls, and whether admin endpoints are exposed.
+    references:
+      - https://attack.mitre.org/techniques/T1595/001/
+
+  - id: WEB_SQL_INJECTION
+    name: SQL injection pattern
+    description: A URL contains common SQL injection syntax.
+    type: pattern-match
+    parameters:
+      source_type: web
+      field: path
+      regex: "(?i)(union(?:%20|\\s)+select|(?:'|%27).*?(?:or|and).*?(?:=|%3d)|information_schema|sleep\\s*\\(|waitfor\\s+delay)"
+    severity: high
+    mitre:
+      tactic: Initial Access
+      technique_id: T1190
+      technique_name: Exploit Public-Facing Application
+    recommendation: Inspect application logs and validate that parameter handling and database queries are protected.
+    references:
+      - https://attack.mitre.org/techniques/T1190/
+
+  - id: WEB_PATH_TRAVERSAL
+    name: Path traversal pattern
+    description: A URL contains encoded or repeated directory traversal segments.
+    type: pattern-match
+    parameters:
+      source_type: web
+      field: path
+      regex: "(?i)(?:\\.\\./|%2e%2e%2f|\\.\\.\\\\|%2e%2e%5c)"
+    severity: high
+    mitre:
+      tactic: Discovery
+      technique_id: TODO-VERIFY
+      technique_name: Path Traversal / File Discovery
+    recommendation: Block traversal input and inspect application file access controls.
+    references: []
+
+  - id: WEB_SCANNER_USER_AGENT
+    name: Scanner user agent
+    description: The HTTP user agent identifies a security scanner.
+    type: pattern-match
+    parameters:
+      source_type: web
+      field: user_agent
+      regex: "(?i)(sqlmap|nikto|nmap|acunetix|nessus|openvas)"
+    severity: medium
+    mitre:
+      tactic: Reconnaissance
+      technique_id: T1595.002
+      technique_name: Vulnerability Scanning
+    recommendation: Correlate scanner activity with source authorization and expected assessment windows.
+    references:
+      - https://attack.mitre.org/techniques/T1595/002/
+
+  - id: WEB_404_BURST
+    name: Web 404 burst
+    description: One source generates a burst of HTTP 404 responses.
+    type: threshold-in-window
+    parameters:
+      source_type: web
+      status: 404
+      count: 6
+      window_minutes: 3
+      group_by: src_ip
+    severity: medium
+    mitre:
+      tactic: Discovery
+      technique_id: T1595.002
+      technique_name: Vulnerability Scanning
+    recommendation: Review whether the source is authorized and inspect requested paths for enumeration.
+    references:
+      - https://attack.mitre.org/techniques/T1595/002/

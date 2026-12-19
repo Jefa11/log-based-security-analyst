@@ -1,0 +1,116 @@
+rules:
+  - id: SSH_BRUTE_FORCE
+    name: SSH brute force
+    description: Detects repeated SSH password failures from one source IP.
+    type: threshold-in-window
+    parameters:
+      source_type: sshd
+      action: login_fail
+      count: 10
+      window_minutes: 5
+      group_by: src_ip
+    severity: high
+    mitre:
+      tactic: Credential Access
+      technique_id: T1110.001
+      technique_name: Password Guessing
+    recommendation: Review the source IP, accounts targeted, and applicable authentication controls.
+    references:
+      - https://attack.mitre.org/techniques/T1110/001/
+
+  - id: SSH_PASSWORD_SPRAY
+    name: SSH password spray
+    description: One source fails authentication against many distinct users in a short period.
+    type: distinct-count
+    parameters:
+      source_type: sshd
+      action: login_fail
+      distinct_field: user
+      count: 5
+      window_minutes: 10
+      group_by: src_ip
+    severity: high
+    mitre:
+      tactic: Credential Access
+      technique_id: T1110.003
+      technique_name: Password Spraying
+    recommendation: Investigate every targeted account and require a review of authentication logs.
+    references:
+      - https://attack.mitre.org/techniques/T1110/003/
+
+  - id: SSH_CREDENTIAL_STUFFING_DISTINCT_USER
+    name: SSH distinct-user failure burst
+    description: Several failed SSH attempts target a set of distinct accounts from one source.
+    type: distinct-count
+    parameters:
+      source_type: sshd
+      action: login_fail
+      distinct_field: user
+      count: 4
+      window_minutes: 10
+      group_by: src_ip
+    severity: medium
+    mitre:
+      tactic: Credential Access
+      technique_id: TODO-VERIFY
+      technique_name: Credential Stuffing-style Login Failures
+    recommendation: Investigate whether failures represent reused credential attempts and reset exposed accounts if needed.
+    references: []
+
+  - id: SSH_SUCCESS_AFTER_FAILURES
+    name: SSH success after failures
+    description: A successful SSH login follows repeated failures from the same source IP.
+    type: sequence
+    parameters:
+      source_type: sshd
+      failure_action: login_fail
+      success_action: login_success
+      failure_count: 5
+      window_minutes: 10
+      group_by: src_ip
+    severity: critical
+    mitre:
+      tactic: Initial Access
+      technique_id: T1078
+      technique_name: Valid Accounts
+    recommendation: Immediately verify the login, session activity, source authorization, and account exposure.
+    references:
+      - https://attack.mitre.org/techniques/T1078/
+
+  - id: OFF_HOURS_ADMIN_LOGIN
+    name: Off-hours administrator login
+    description: An administrator account authenticates outside normal working hours.
+    type: time-of-day
+    parameters:
+      source_type: sshd
+      action: login_success
+      user: admin
+      start_hour: 8
+      end_hour: 18
+    severity: medium
+    mitre:
+      tactic: Initial Access
+      technique_id: T1078
+      technique_name: Valid Accounts
+    recommendation: Verify that the login was authorized and correlate it with administrative activity.
+    references:
+      - https://attack.mitre.org/techniques/T1078/
+
+  - id: SSH_FAILED_LOGIN_BURST
+    name: SSH failed-login burst
+    description: A source generates repeated failed SSH logins over a short interval.
+    type: threshold-in-window
+    parameters:
+      source_type: sshd
+      action: login_fail
+      count: 6
+      window_minutes: 3
+      group_by: src_ip
+    severity: medium
+    mitre:
+      tactic: Credential Access
+      technique_id: T1110
+      technique_name: Brute Force
+    recommendation: Review rate limits and inspect source reputation and destination account activity.
+    references:
+      - https://attack.mitre.org/techniques/T1110/

@@ -1,0 +1,60 @@
+rules:
+  - id: WINDOWS_4625_BURST
+    name: Windows failed logon burst
+    description: Detects repeated Windows 4625 failed logons from one source.
+    type: threshold-in-window
+    parameters:
+      source_type: windows
+      action: login_fail
+      status: 4625
+      count: 8
+      window_minutes: 5
+      group_by: src_ip
+    severity: high
+    mitre:
+      tactic: Credential Access
+      technique_id: T1110
+      technique_name: Brute Force
+    recommendation: Investigate the source, targeted accounts, and lockout or alerting controls.
+    references:
+      - https://attack.mitre.org/techniques/T1110/
+
+  - id: WINDOWS_SUCCESS_AFTER_FAILURES
+    name: Windows success after failures
+    description: A Windows 4624 success follows repeated 4625 failures from the same source.
+    type: sequence
+    parameters:
+      source_type: windows
+      failure_action: login_fail
+      success_action: login_success
+      failure_count: 5
+      window_minutes: 10
+      group_by: src_ip
+    severity: critical
+    mitre:
+      tactic: Initial Access
+      technique_id: T1078
+      technique_name: Valid Accounts
+    recommendation: Verify the successful session and newly performed administrative actions.
+    references:
+      - https://attack.mitre.org/techniques/T1078/
+
+  - id: WINDOWS_ACCOUNT_CREATED
+    name: Windows account creation
+    description: Detects a Windows 4720 account creation event.
+    type: threshold-in-window
+    parameters:
+      source_type: windows
+      action: account_created
+      status: 4720
+      count: 1
+      window_minutes: 60
+      group_by: src_ip
+    severity: high
+    mitre:
+      tactic: Persistence
+      technique_id: T1136.001
+      technique_name: Local Account
+    recommendation: Verify account creation was approved and review the new account's privileges.
+    references:
+      - https://attack.mitre.org/techniques/T1136/001/

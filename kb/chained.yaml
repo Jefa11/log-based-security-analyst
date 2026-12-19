@@ -1,0 +1,54 @@
+rules:
+  - id: CHAIN_COMPROMISE_AFTER_SSH_SUCCESS
+    name: Possible compromise after SSH failures
+    description: A successful SSH login follows a brute-force finding from the same IP.
+    type: chain
+    parameters:
+      parent_rule_id: SSH_BRUTE_FORCE
+      correlate_field: src_ip
+      window_minutes: 15
+      derived_from: SSH_SUCCESS_AFTER_FAILURES
+    severity: critical
+    mitre:
+      tactic: Initial Access
+      technique_id: T1078
+      technique_name: Valid Accounts
+    recommendation: Treat the login as a possible compromise indicator and investigate the session urgently.
+    references:
+      - https://attack.mitre.org/techniques/T1078/
+
+  - id: CHAIN_WINDOWS_POST_FAILOVER_COMPROMISE
+    name: Possible Windows compromise after failures
+    description: A successful Windows login follows the Windows failed-logon burst.
+    type: chain
+    parameters:
+      parent_rule_id: WINDOWS_4625_BURST
+      correlate_field: src_ip
+      window_minutes: 10
+      derived_from: WINDOWS_SUCCESS_AFTER_FAILURES
+    severity: critical
+    mitre:
+      tactic: Initial Access
+      technique_id: T1078
+      technique_name: Valid Accounts
+    recommendation: Review the successful session, process creation, and account activity.
+    references:
+      - https://attack.mitre.org/techniques/T1078/
+
+  - id: CHAIN_WINDOWS_NEW_ACCOUNT_POST_FAILURE
+    name: Windows account creation after suspicious failures
+    description: Account creation follows a Windows failed-logon burst from the same IP.
+    type: chain
+    parameters:
+      parent_rule_id: WINDOWS_4625_BURST
+      correlate_field: src_ip
+      window_minutes: 30
+      derived_from: WINDOWS_ACCOUNT_CREATED
+    severity: critical
+    mitre:
+      tactic: Persistence
+      technique_id: T1136.001
+      technique_name: Local Account
+    recommendation: Disable the account if unapproved and preserve logs for incident response.
+    references:
+      - https://attack.mitre.org/techniques/T1136/001/
